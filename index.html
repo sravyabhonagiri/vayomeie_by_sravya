@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vayomeie — Handloom Luxury | Naturally Dyed Fashion</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="icon" href="https://vayomeie.com/assets/img/logo/vayomeie_small_logo_HD.png" type="image/png">
+<script>
+tailwind.config={theme:{extend:{colors:{cream:'#FAF8F5',sand:'#F0EDE8',warm:{50:'#FDFCFA',100:'#F8F4EE',200:'#F0E8DC',300:'#E0D5C5',400:'#C4B49C',500:'#8B6F4E',600:'#6B5338',700:'#4A3A28',800:'#2D2218',900:'#1A1A1A'},accent:'#8B6F4E'},fontFamily:{serif:['Playfair Display','Georgia','serif'],sans:['Inter','system-ui','sans-serif']},borderRadius:{'xl':'16px','2xl':'20px','3xl':'24px'}}}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#FAF8F5;color:#1A1A1A;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#F0EDE8}
+::-webkit-scrollbar-thumb{background:#C4B49c;border-radius:3px}
+
+.announcement-bar{background:#1A1A1A;color:#FAF8F5;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.announcement-bar .scroll-text{animation:scrollText 25s linear infinite;display:inline-block;white-space:nowrap}
+@keyframes scrollText{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.navbar{transition:all .4s cubic-bezier(.4,0,.2,1)}
+.navbar.scrolled{background:rgba(250,248,245,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(196,180,156,.15)}
+.navbar.scrolled #navInner{box-shadow:0 4px 40px rgba(0,0,0,.07)}
+
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-overlay{background:linear-gradient(135deg,rgba(26,26,26,.6) 0%,rgba(26,26,26,.2) 50%,rgba(26,26,26,.5) 100%)}
+
+.product-card{transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.product-card:hover{transform:translateY(-6px)}
+.product-card .product-img{transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.product-card:hover .product-img{transform:scale(1.06)}
+.product-card .hover-img{opacity:0;transition:opacity .5s ease}
+.product-card:hover .hover-img{opacity:1}
+.product-card .quick-actions{opacity:0;transform:translateY(10px);transition:all .3s ease}
+.product-card:hover .quick-actions{opacity:1;transform:translateY(0)}
+
+.carousel-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 24px}
+.carousel-track::-webkit-scrollbar{display:none}
+.carousel-track>*{scroll-snap-align:start;flex-shrink:0}
+
+.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.35)}
+
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.92);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+
+.btn-primary{background:#1A1A1A;color:#FAF8F5;padding:14px 36px;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:500;border:none;cursor:pointer;transition:all .3s ease;position:relative;overflow:hidden}
+.btn-primary:hover{background:#8B6F4E}
+.btn-outline{border:1.5px solid #1A1A1A;color:#1A1A1A;padding:12px 32px;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:500;background:transparent;cursor:pointer;transition:all .3s ease}
+.btn-outline:hover{background:#1A1A1A;color:#FAF8F5}
+.btn-cream{background:#FAF8F5;color:#1A1A1A;padding:14px 36px;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:500;border:none;cursor:pointer;transition:all .3s ease}
+.btn-cream:hover{background:#8B6F4E;color:#FAF8F5}
+
+.wishlist-btn{transition:all .3s ease}
+.wishlist-btn.active i{color:#C45B5B;font-weight:900}
+
+.drawer{position:fixed;top:0;right:-100%;width:420px;max-width:90vw;height:100vh;background:#FAF8F5;z-index:1000;transition:right .4s cubic-bezier(.4,0,.2,1);box-shadow:-10px 0 40px rgba(0,0,0,.1)}
+.drawer.open{right:0}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:999;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.drawer-overlay.open{opacity:1;pointer-events:auto}
+
+.modal{position:fixed;inset:0;z-index:1001;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.modal-content{position:relative;background:#FAF8F5;border-radius:20px;max-width:960px;width:95%;max-height:90vh;overflow-y:auto;z-index:1;transform:scale(.95);transition:transform .3s ease}
+.modal.open .modal-content{transform:scale(1)}
+
+.size-btn{width:44px;height:44px;border:1.5px solid #E0D5C5;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;transition:all .2s ease;background:#fff;border-radius:8px}
+.size-btn:hover,.size-btn.selected{border-color:#1A1A1A;background:#1A1A1A;color:#fff}
+
+.badge{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;padding:4px 10px;border-radius:4px}
+.badge-new{background:#1A1A1A;color:#FAF8F5}
+.badge-sale{background:#C45B5B;color:#fff}
+.badge-bestseller{background:#8B6F4E;color:#fff}
+
+.mega-menu{opacity:0;visibility:hidden;transform:translateY(-10px);transition:all .3s ease}
+.nav-item:hover .mega-menu{opacity:1;visibility:visible;transform:translateY(0)}
+
+.lookbook-hotspot{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.9);border:2px solid #1A1A1A;cursor:pointer;position:absolute;transition:all .3s ease;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1A1A1A}
+.lookbook-hotspot:hover{transform:scale(1.2);background:#1A1A1A;color:#fff}
+.lookbook-hotspot::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(26,26,26,.3);animation:hotspotPulse 2s ease infinite}
+@keyframes hotspotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:0}}
+
+.mobile-nav{display:none}
+@media(max-width:768px){
+.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(250,248,245,.95);backdrop-filter:blur(16px);z-index:100;border-top:1px solid #E0D5C5;padding:8px 0 env(safe-area-inset-bottom)}
+.drawer{width:100%}
+}
+
+.marquee{overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-block;animation:marquee 35s linear infinite}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.accordion-content{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.accordion-item.open .accordion-content{max-height:300px}
+.accordion-item.open .accordion-icon{transform:rotate(180deg)}
+.accordion-icon{transition:transform .3s ease}
+
+.timeline-dot{width:14px;height:14px;border-radius:50%;border:3px solid #8B6F4E;background:#FAF8F5;position:relative;z-index:1}
+.timeline-dot.active{background:#8B6F4E}
+.timeline-line{width:2px;background:#E0D5C5;position:absolute;top:7px;left:6px;height:calc(100% - 14px)}
+
+.dye-card{transition:all .4s ease}
+.dye-card:hover{transform:translateY(-8px)}
+
+.number-stat{font-variant-numeric:tabular-nums}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.animate-fade-in-up{animation:fadeInUp .8s ease forwards}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.animate-float{animation:float 6s ease-in-out infinite}
+
+input:focus,textarea:focus{outline:none;border-color:#8B6F4E}
+</style>
+</head>
+<body>
+
+<!-- ==================== ANNOUNCEMENT BAR ==================== -->
+<div class="announcement-bar py-2 overflow-hidden">
+<div class="scroll-text">
+<span class="mx-8">✦ Free Shipping on Orders Above ₹2,999 ✦</span>
+<span class="mx-8">✦ Naturally Dyed · Handloom Woven ✦</span>
+<span class="mx-8">✦ New Arrivals Every Week ✦</span>
+<span class="mx-8">✦ Sustainable Fashion, Conscious Living ✦</span>
+<span class="mx-8">✦ Free Shipping on Orders Above ₹2,999 ✦</span>
+<span class="mx-8">✦ Naturally Dyed · Handloom Woven ✦</span>
+<span class="mx-8">✦ New Arrivals Every Week ✦</span>
+<span class="mx-8">✦ Sustainable Fashion, Conscious Living ✦</span>
+</div>
+</div>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar fixed top-8 left-0 right-0 z-50 px-4 md:px-8 transition-all" id="navbar">
+<div class="max-w-[1400px] mx-auto flex items-center justify-between py-4 px-6 rounded-2xl transition-all duration-300" id="navInner">
+<a href="#" class="flex items-center gap-2">
+<img src="https://vayomeie.com/assets/img/logo/vayomeie_small_logo_HD.png" alt="Vayomeie" class="h-9 w-auto">
+</a>
+<div class="hidden lg:flex items-center gap-8">
+<div class="nav-item relative"><a href="#new-arrivals" class="text-sm font-medium tracking-wide hover:text-accent transition-colors">New Arrivals</a></div>
+<div class="nav-item relative">
+<a href="#collections" class="text-sm font-medium tracking-wide hover:text-accent transition-colors">Collections</a>
+<div class="mega-menu absolute top-full left-1/2 -translate-x-1/2 pt-4 w-[600px]">
+<div class="bg-white rounded-2xl shadow-xl p-8 grid grid-cols-3 gap-6">
+<div><p class="font-serif text-lg mb-3">By Type</p><a href="#" class="block text-sm text-warm-500 hover:text-warm-900 mb-2">Dresses</a><a href="#" class="block text-sm text-warm-500 hover:text-warm-900 mb-2">Maxi Dresses</a><a href="#" class="block text-sm text-warm-500 hover:text-warm-900 mb-2">Tiered Dresses</a></div>
+<div><p class="font-serif text-lg mb-3">By Color</p><a href="#" class="block text-sm text-warm-500 hover:text-warm-900 mb-2">Indigo Blues</a><a href="#" class="block text-sm text-warm-500 hover:text-warm-900 mb-2">Earthy Tones</a><a href="#" class="block text-sm text-warm-500 hover:text-warm-900 mb-2">Floral Prints</a></div>
+<div><p class="font-serif text-lg mb-3">Featured</p><a href="#" class="block text-sm text-warm-500 hover:text-warm-900 mb-2">Best Sellers</a><a href="#" class="block text-sm text-warm-500 hover:text-warm-900 mb-2">Editor's Pick</a><a href="#" class="block text-sm text-warm-500 hover:text-warm-900 mb-2">Gift Sets</a></div>
+</div>
+</div>
+</div>
+<a href="#craft" class="text-sm font-medium tracking-wide hover:text-accent transition-colors nav-item">Our Craft</a>
+<a href="#story" class="text-sm font-medium tracking-wide hover:text-accent transition-colors nav-item">Our Story</a>
+<a href="#journal" class="text-sm font-medium tracking-wide hover:text-accent transition-colors nav-item">Journal</a>
+</div>
+<div class="flex items-center gap-4">
+<button onclick="toggleSearch()" class="p-2 hover:bg-warm-100 rounded-full transition-colors"><i class="fa-solid fa-magnifying-glass text-sm"></i></button>
+<button onclick="toggleWishlistDrawer()" class="p-2 hover:bg-warm-100 rounded-full transition-colors relative"><i class="fa-regular fa-heart text-sm"></i><span class="wishlist-count absolute -top-1 -right-1 w-4 h-4 bg-warm-900 text-white text-[9px] rounded-full flex items-center justify-center hidden">0</span></button>
+<button onclick="toggleCart()" class="p-2 hover:bg-warm-100 rounded-full transition-colors relative"><i class="fa-solid fa-bag-shopping text-sm"></i><span class="cart-count absolute -top-1 -right-1 w-4 h-4 bg-accent text-white text-[9px] rounded-full flex items-center justify-center">0</span></button>
+<button class="hidden lg:block p-2 hover:bg-warm-100 rounded-full transition-colors"><i class="fa-regular fa-user text-sm"></i></button>
+<button class="lg:hidden p-2 hover:bg-warm-100 rounded-full transition-colors" onclick="toggleMobileMenu()"><i class="fa-solid fa-bars text-sm"></i></button>
+</div>
+</div>
+</nav>
+
+<!-- ==================== SEARCH OVERLAY ==================== -->
+<div class="fixed inset-0 z-[1001] bg-cream/95 backdrop-blur-xl flex items-start justify-center pt-32 px-4 opacity-0 pointer-events-none transition-all duration-300" id="searchOverlay">
+<button onclick="toggleSearch()" class="absolute top-8 right-8 p-3 hover:bg-warm-100 rounded-full"><i class="fa-solid fa-xmark text-xl"></i></button>
+<div class="w-full max-w-2xl">
+<h3 class="font-serif text-3xl text-center mb-8">Search Vayomeie</h3>
+<div class="relative"><input type="text" placeholder="Search for dresses, collections..." class="w-full bg-white border border-warm-200 rounded-2xl px-6 py-4 text-lg" id="searchInput"><i class="fa-solid fa-magnifying-glass absolute right-6 top-1/2 -translate-y-1/2 text-warm-400"></i></div>
+<div class="mt-8"><p class="text-sm text-warm-500 mb-3 uppercase tracking-wider">Popular Searches</p><div class="flex flex-wrap gap-2"><span class="px-4 py-2 bg-white rounded-full text-sm cursor-pointer hover:bg-warm-900 hover:text-cream transition-colors">Halter Neck</span><span class="px-4 py-2 bg-white rounded-full text-sm cursor-pointer hover:bg-warm-900 hover:text-cream transition-colors">Floral Dress</span><span class="px-4 py-2 bg-white rounded-full text-sm cursor-pointer hover:bg-warm-900 hover:text-cream transition-colors">Puff Sleeve</span><span class="px-4 py-2 bg-white rounded-full text-sm cursor-pointer hover:bg-warm-900 hover:text-cream transition-colors">Natural Dye</span><span class="px-4 py-2 bg-white rounded-full text-sm cursor-pointer hover:bg-warm-900 hover:text-cream transition-colors">Aline Dress</span></div></div>
+</div>
+</div>
+
+<!-- ==================== MOBILE MENU ==================== -->
+<div class="drawer-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+<div class="drawer" id="mobileMenu" style="right:-100%">
+<div class="p-6">
+<div class="flex items-center justify-between mb-8"><img src="https://vayomeie.com/assets/img/logo/vayomeie_small_logo_HD.png" alt="Vayomeie" class="h-8"><button onclick="toggleMobileMenu()" class="p-2"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+<div class="space-y-1">
+<a href="#new-arrivals" onclick="toggleMobileMenu()" class="block py-3 text-lg font-serif border-b border-warm-100">New Arrivals</a>
+<a href="#collections" onclick="toggleMobileMenu()" class="block py-3 text-lg font-serif border-b border-warm-100">Collections</a>
+<a href="#shop-category" onclick="toggleMobileMenu()" class="block py-3 text-lg font-serif border-b border-warm-100">Shop by Category</a>
+<a href="#craft" onclick="toggleMobileMenu()" class="block py-3 text-lg font-serif border-b border-warm-100">Our Craft</a>
+<a href="#story" onclick="toggleMobileMenu()" class="block py-3 text-lg font-serif border-b border-warm-100">Our Story</a>
+<a href="#journal" onclick="toggleMobileMenu()" class="block py-3 text-lg font-serif border-b border-warm-100">Journal</a>
+</div>
+<div class="mt-8 space-y-3"><a href="#" class="flex items-center gap-3 py-2 text-sm"><i class="fa-regular fa-user w-5"></i>Account</a><a href="#" class="flex items-center gap-3 py-2 text-sm"><i class="fa-solid fa-headset w-5"></i>Help & Contact</a></div>
+</div>
+</div>
+
+<!-- ==================== CART DRAWER ==================== -->
+<div class="drawer-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="drawer" id="cartDrawer">
+<div class="h-full flex flex-col">
+<div class="p-6 border-b border-warm-200 flex items-center justify-between"><h3 class="font-serif text-xl">Shopping Bag</h3><button onclick="toggleCart()" class="p-2 hover:bg-warm-100 rounded-full"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="flex-1 overflow-y-auto p-6" id="cartItems">
+<div class="flex flex-col items-center justify-center h-full text-center" id="emptyCart"><i class="fa-solid fa-bag-shopping text-4xl text-warm-300 mb-4"></i><p class="font-serif text-lg mb-2">Your bag is empty</p><p class="text-sm text-warm-500 mb-6">Discover our handloom collection</p><button onclick="toggleCart()" class="btn-primary rounded-xl">Shop Now</button></div>
+<div id="cartItemsList" class="space-y-4 hidden"></div>
+</div>
+<div class="p-6 border-t border-warm-200" id="cartFooter" style="display:none">
+<div class="flex justify-between mb-2 text-sm"><span>Subtotal</span><span id="cartSubtotal" class="font-medium">₹0</span></div>
+<div class="flex justify-between mb-4 text-sm text-warm-500"><span>Shipping</span><span>Calculated at checkout</span></div>
+<button class="btn-primary w-full rounded-xl text-center">Checkout — <span id="cartTotal">₹0</span></button>
+<p class="text-center text-xs text-warm-400 mt-3">Free shipping on orders above ₹2,999</p>
+</div>
+</div>
+</div>
+
+<!-- ==================== QUICK VIEW MODAL ==================== -->
+<div class="modal" id="quickViewModal">
+<div class="modal-overlay" onclick="closeQuickView()"></div>
+<div class="modal-content">
+<button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 p-2 bg-white rounded-full shadow-md hover:bg-warm-100"><i class="fa-solid fa-xmark"></i></button>
+<div class="grid md:grid-cols-2 gap-0">
+<div class="relative overflow-hidden rounded-l-2xl bg-warm-100 aspect-[3/4] md:aspect-auto"><img id="qvImage" src="" alt="" class="w-full h-full object-cover"><span id="qvBadge" class="badge badge-new absolute top-4 left-4"></span></div>
+<div class="p-8 md:p-10 flex flex-col justify-center">
+<span class="text-xs uppercase tracking-widest text-warm-500 mb-2" id="qvCategory">Dresses</span>
+<h2 class="font-serif text-2xl md:text-3xl mb-2" id="qvName"></h2>
+<p class="text-sm text-warm-500 mb-3" id="qvVariant"></p>
+<div class="flex items-center gap-3 mb-6"><span class="text-xl font-medium" id="qvPrice"></span><span class="text-sm text-warm-400 line-through" id="qvOrigPrice"></span></div>
+<div class="mb-6"><p class="text-sm font-medium mb-3">Size</p><div class="flex gap-2 flex-wrap" id="qvSizes"></div></div>
+<div class="mb-6"><p class="text-sm font-medium mb-3">Color</p><div class="flex gap-2" id="qvColors"></div></div>
+<div class="flex gap-3 mb-6"><button class="btn-primary flex-1 rounded-xl text-center" id="qvAddCart">Add to Bag</button><button class="btn-outline px-4 rounded-xl" id="qvWishlist"><i class="fa-regular fa-heart"></i></button></div>
+<div class="space-y-3 text-sm text-warm-500"><div class="flex items-center gap-2"><i class="fa-solid fa-truck text-xs"></i>Free shipping above ₹2,999</div><div class="flex items-center gap-2"><i class="fa-solid fa-rotate-left text-xs"></i>7-day easy returns</div><div class="flex items-center gap-2"><i class="fa-solid fa-leaf text-xs"></i>Naturally dyed & handloom woven</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ████████████████████████████████████████████████████████████ -->
+<!-- ==================== HERO SECTION ==================== -->
+<!-- ████████████████████████████████████████████████████████████ -->
+<section class="relative h-screen overflow-hidden">
+<video autoplay muted loop playsinline class="hero-video">
+<source src="https://vayomeie.com/assets/videos/hero-5.mp4" type="video/mp4">
+</video>
+<div class="hero-overlay absolute inset-0"></div>
+<div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
+<p class="text-cream/80 text-sm uppercase tracking-[6px] mb-4 reveal" style="transition-delay:.2s">Handloom · Natural Dyes · Conscious Fashion</p>
+<h1 class="font-serif text-cream text-4xl md:text-6xl lg:text-7xl leading-tight max-w-4xl mb-6 reveal" style="transition-delay:.4s">Where Heritage<br>Meets Modern Elegance</h1>
+<p class="text-cream/70 text-base md:text-lg max-w-xl mb-10 reveal" style="transition-delay:.6s">Naturally dyed, handloom woven dresses crafted with love for the conscious woman.</p>
+<div class="flex flex-col sm:flex-row gap-4 reveal" style="transition-delay:.8s">
+<a href="#new-arrivals" class="bg-cream text-warm-900 px-10 py-4 text-sm uppercase tracking-[2px] font-medium rounded-xl hover:bg-accent hover:text-cream transition-all duration-300">Shop New Arrivals</a>
+<a href="#story" class="border border-cream/40 text-cream px-10 py-4 text-sm uppercase tracking-[2px] font-medium rounded-xl hover:bg-cream/10 transition-all duration-300">Our Story</a>
+</div>
+</div>
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex gap-3 reveal" style="transition-delay:1s">
+<a href="#shop-category" class="glass px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium text-warm-900 hover:bg-white/90 transition-all">Dresses</a>
+<a href="#craft" class="glass px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium text-warm-900 hover:bg-white/90 transition-all">Natural Dyes</a>
+<a href="#collections" class="glass px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium text-warm-900 hover:bg-white/90 transition-all">Collections</a>
+</div>
+</section>
+
+<!-- ████████████████████████████████████████████████████████████ -->
+<!-- ==================== NEW ARRIVALS ==================== -->
+<!-- ████████████████████████████████████████████████████████████ -->
+<section class="py-20 md:py-28 px-4" id="new-arrivals">
+<div class="max-w-[1400px] mx-auto">
+<div class="flex items-end justify-between mb-12 reveal">
+<div><p class="text-xs uppercase tracking-[3px] text-accent mb-2">Just Landed</p><h2 class="font-serif text-3xl md:text-5xl">New Arrivals</h2></div>
+<a href="#featured" class="hidden md:flex items-center gap-2 text-sm font-medium hover:text-accent transition-colors group">View All <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i></a>
+</div>
+<div class="carousel-track" id="newArrivalsCarousel"></div>
+<div class="flex justify-center gap-3 mt-8 md:hidden">
+<button onclick="scrollCarousel('newArrivalsCarousel',-1)" class="w-10 h-10 rounded-full border border-warm-200 flex items-center justify-center hover:bg-warm-900 hover:text-cream transition-all"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+<button onclick="scrollCarousel('newArrivalsCarousel',1)" class="w-10 h-10 rounded-full border border-warm-200 flex items-center justify-center hover:bg-warm-900 hover:text-cream transition-all"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+</div>
+</div>
+</section>
+
+<!-- ==================== EDITORIAL MARQUEE ==================== -->
+<div class="py-6 bg-warm-900 overflow-hidden">
+<div class="marquee"><div class="marquee-inner">
+<span class="text-cream/80 font-serif text-2xl md:text-4xl mx-8">Naturally Dyed</span><span class="text-accent mx-4">✦</span>
+<span class="text-cream/80 font-serif text-2xl md:text-4xl mx-8">Handloom Woven</span><span class="text-accent mx-4">✦</span>
+<span class="text-cream/80 font-serif text-2xl md:text-4xl mx-8">Conscious Fashion</span><span class="text-accent mx-4">✦</span>
+<span class="text-cream/80 font-serif text-2xl md:text-4xl mx-8">Heritage Craft</span><span class="text-accent mx-4">✦</span>
+<span class="text-cream/80 font-serif text-2xl md:text-4xl mx-8">Naturally Dyed</span><span class="text-accent mx-4">✦</span>
+<span class="text-cream/80 font-serif text-2xl md:text-4xl mx-8">Handloom Woven</span><span class="text-accent mx-4">✦</span>
+</div></div>
+</div>
+
+<!-- ████████████████████████████████████████████████████████████ -->
+<!-- ==================== TRENDING COLLECTIONS ==================== -->
+<!-- ████████████████████████████████████████████████████████████ -->
+<section class="py-20 md:py-28 px-4" id="collections">
+<div class="max-w-[1400px] mx-auto">
+<div class="text-center mb-16 reveal"><p class="text-xs uppercase tracking-[3px] text-accent mb-2">Curated For You</p><h2 class="font-serif text-3xl md:text-5xl">Trending Collections</h2></div>
+<div class="grid md:grid-cols-2 gap-5">
+<div class="relative group overflow-hidden rounded-3xl aspect-[4/5] md:aspect-auto md:row-span-2 reveal-left">
+<img src="https://vayomeie.com/assets/img/products/6a02c27ea5b38-dsc09709.jpg" alt="Green Leaf Edit" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+<div class="absolute bottom-8 left-8 right-8 text-cream"><p class="text-xs uppercase tracking-widest text-cream/70 mb-2">Collection</p><h3 class="font-serif text-3xl mb-3">Green Leaf Edit</h3><a href="#" class="inline-flex items-center gap-2 text-sm uppercase tracking-wider font-medium group-hover:gap-3 transition-all">Shop Now <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+</div>
+<div class="relative group overflow-hidden rounded-3xl aspect-[4/3] reveal-right" style="transition-delay:.2s">
+<img src="https://vayomeie.com/assets/img/products/6a02bd594c27c-dsc09060.jpg" alt="Pomegranate Hues" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6 text-cream"><p class="text-xs uppercase tracking-widest text-cream/70 mb-1">Natural Dye</p><h3 class="font-serif text-2xl mb-2">Pomegranate Hues</h3><a href="#" class="inline-flex items-center gap-2 text-sm uppercase tracking-wider font-medium group-hover:gap-3 transition-all">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+</div>
+<div class="relative group overflow-hidden rounded-3xl aspect-[4/3] reveal-right" style="transition-delay:.4s">
+<img src="https://vayomeie.com/assets/img/products/6a02beb4ab164-dsc09153.jpg" alt="Dark Florals" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6 text-cream"><p class="text-xs uppercase tracking-widest text-cream/70 mb-1">Bestseller</p><h3 class="font-serif text-2xl mb-2">Dark Florals</h3><a href="#" class="inline-flex items-center gap-2 text-sm uppercase tracking-wider font-medium group-hover:gap-3 transition-all">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ████████████████████████████████████████████████████████████ -->
+<!-- ==================== SHOP BY CATEGORY ==================== -->
+<!-- ████████████████████████████████████████████████████████████ -->
+<section class="py-20 md:py-28 px-4 bg-sand" id="shop-category">
+<div class="max-w-[1400px] mx-auto">
+<div class="text-center mb-16 reveal"><p class="text-xs uppercase tracking-[3px] text-accent mb-2">Find Your Style</p><h2 class="font-serif text-3xl md:text-5xl">Shop by Category</h2></div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+<div class="group cursor-pointer reveal" style="transition-delay:.1s"><div class="relative overflow-hidden rounded-3xl aspect-[3/4] mb-4"><img src="https://vayomeie.com/assets/img/products/6a0c713fbb8b1-img9472-cmpr.jpg" alt="Dresses" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div></div><h3 class="font-serif text-lg md:text-xl text-center group-hover:text-accent transition-colors">Dresses</h3><p class="text-xs text-warm-500 text-center mt-1">13 Styles</p></div>
+<div class="group cursor-pointer reveal" style="transition-delay:.2s"><div class="relative overflow-hidden rounded-3xl aspect-[3/4] mb-4"><img src="https://vayomeie.com/assets/img/products/6a02bb26e3e20-dsc09135.jpg" alt="Halter Neck" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div></div><h3 class="font-serif text-lg md:text-xl text-center group-hover:text-accent transition-colors">Halter Neck</h3><p class="text-xs text-warm-500 text-center mt-1">3 Styles</p></div>
+<div class="group cursor-pointer reveal" style="transition-delay:.3s"><div class="relative overflow-hidden rounded-3xl aspect-[3/4] mb-4"><img src="https://vayomeie.com/assets/img/products/6a02c48ae00d5-dsc09317.jpg" alt="Puff Sleeve" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div></div><h3 class="font-serif text-lg md:text-xl text-center group-hover:text-accent transition-colors">Puff Sleeve</h3><p class="text-xs text-warm-500 text-center mt-1">4 Styles</p></div>
+<div class="group cursor-pointer reveal" style="transition-delay:.4s"><div class="relative overflow-hidden rounded-3xl aspect-[3/4] mb-4"><img src="https://vayomeie.com/assets/img/products/VAY-IND-010/01.jpg" alt="Aline" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"><div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div></div><h3 class="font-serif text-lg md:text-xl text-center group-hover:text-accent transition-colors">A-Line</h3><p class="text-xs text-warm-500 text-center mt-1">4 Styles</p></div>
+</div>
+</div>
+</section>
+
+<!-- ████████████████████████████████████████████████████████████ -->
+<!-- ==================== FEATURED PRODUCTS BENTO ==================== -->
+<!-- ████████████████████████████████████████████████████████████ -->
+<section class="py-20 md:py-28 px-4" id="featured">
+<div class="max-w-[1400px] mx-auto">
+<div class="flex items-end justify-between mb-12 reveal">
+<div><p class="text-xs uppercase tracking-[3px] text-accent mb-2">Most Loved</p><h2 class="font-serif text-3xl md:text-5xl">Featured Pieces</h2></div>
+<div class="hidden md:flex gap-2">
+<button onclick="filterProducts('all')" class="filter-btn px-5 py-2 rounded-full text-sm border border-warm-200 transition-all" data-filter="all">All</button>
+<button onclick="filterProducts('dress')" class="filter-btn px-5 py-2 rounded-full text-sm border border-warm-200 transition-all" data-filter="dress">Dresses</button>
+<button onclick="filterProducts('puff')" class="filter-btn px-5 py-2 rounded-full text-sm border border-warm-200 transition-all" data-filter="puff">Puff Sleeve</button>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5" id="featuredGrid"></div>
+</div>
+</section>
+
+<!-- ████████████████████████████████████████████████████████████ -->
+<!-- ==================== LOOKBOOK ==================== -->
+<!-- ████████████████████████████████████████████████████████████ -->
+<section class="py-20 md:py-28 px-4" id="lookbook">
+<div class="max-w-[1400px] mx-auto">
+<div class="text-center mb-16 reveal"><p class="text-xs uppercase tracking-[3px] text-accent mb-2">Editorial</p><h2 class="font-serif text-3xl md:text-5xl">Shop the Look</h2></div>
+<div class="grid md:grid-cols-2 gap-6">
+<div class="relative group overflow-hidden rounded-3xl aspect-[3/4] reveal-left">
+<img src="https://vayomeie.com/assets/img/hero/hero-4.jpg" alt="Lookbook" class="w-full h-full object-cover">
+<div class="lookbook-hotspot" style="top:35%;left:45%" onclick="openQuickView(0)">1</div>
+<div class="lookbook-hotspot" style="top:60%;left:55%" onclick="openQuickView(4)">2</div>
+<div class="absolute bottom-6 left-6 right-6"><div class="glass rounded-2xl p-4 flex items-center justify-between"><div><p class="font-serif text-sm">Eco-Friendly Look</p><p class="text-xs text-warm-500">2 items · Click hotspots to shop</p></div><i class="fa-solid fa-arrow-up-right-from-square text-sm text-warm-500"></i></div></div>
+</div>
+<div class="relative group overflow-hidden rounded-3xl aspect-[3/4] reveal-right">
+<img src="https://vayomeie.com/assets/img/blog/lifestyle-friends.jpg" alt="Lifestyle" class="w-full h-full object-cover">
+<div class="lookbook-hotspot" style="top:40%;left:35%" onclick="openQuickView(7)">1</div>
+<div class="lookbook-hotspot" style="top:50%;left:65%" onclick="openQuickView(8)">2</div>
+<div class="absolute bottom-6 left-6 right-6"><div class="glass rounded-2xl p-4 flex items-center justify-between"><div><p class="font-serif text-sm">Friends & Style</p><p class="text-xs text-warm-500">2 items · Click hotspots to shop</p></div><i class="fa-solid fa-arrow-up-right-from-square text-sm text-warm-500"></i></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ████████████████████████████████████████████████████████████ -->
+<!-- ==================== OUR CRAFT — FULL SECTION ==================== -->
+<!-- ████████████████████████████████████████████████████████████ -->
+<section class="py-20 md:py-28 px-4 bg-warm-900 text-cream overflow-hidden" id="craft">
+<div class="max-w-[1400px] mx-auto">
+
+<!-- Section Header -->
+<div class="text-center mb-20 reveal">
+<p class="text-xs uppercase tracking-[3px] text-accent mb-2">The Process</p>
+<h2 class="font-serif text-3xl md:text-5xl mb-6">Our Craft</h2>
+<p class="text-cream/50 max-w-3xl mx-auto leading-relaxed">Every Vayomeie piece is born from a slow, intentional process — from sourcing natural dyes to hand-weaving on traditional looms. We don't just make clothes; we craft stories woven with heritage, patience, and love.</p>
+</div>
+
+<!-- ===== CRAFT TIMELINE ===== -->
+<div class="mb-24 reveal">
+<p class="text-xs uppercase tracking-[3px] text-accent mb-12 text-center">From Fibre to Fashion</p>
+<div class="grid md:grid-cols-5 gap-6 md:gap-4">
+<div class="text-center reveal" style="transition-delay:.1s">
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent/20 flex items-center justify-center"><span class="font-serif text-2xl text-accent">1</span></div>
+<h4 class="font-serif text-base mb-2">Source</h4>
+<p class="text-xs text-cream/40 leading-relaxed">Natural dyes are sourced from plants, roots, fruits and minerals found in nature — never from synthetic chemicals.</p>
+</div>
+<div class="text-center reveal" style="transition-delay:.2s">
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent/20 flex items-center justify-center"><span class="font-serif text-2xl text-accent">2</span></div>
+<h4 class="font-serif text-base mb-2">Extract</h4>
+<p class="text-xs text-cream/40 leading-relaxed">Dyes are carefully extracted through traditional processes — boiling, fermenting, and ageing to achieve the perfect hue.</p>
+</div>
+<div class="text-center reveal" style="transition-delay:.3s">
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent/20 flex items-center justify-center"><span class="font-serif text-2xl text-accent">3</span></div>
+<h4 class="font-serif text-base mb-2">Dye</h4>
+<p class="text-xs text-cream/40 leading-relaxed">Fabrics are hand-dyed by artisans using age-old techniques. Each dip brings out a depth of colour only nature can produce.</p>
+</div>
+<div class="text-center reveal" style="transition-delay:.4s">
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent/20 flex items-center justify-center"><span class="font-serif text-2xl text-accent">4</span></div>
+<h4 class="font-serif text-base mb-2">Weave</h4>
+<p class="text-xs text-cream/40 leading-relaxed">Master weavers work on handlooms, threading every fibre with precision and care — preserving generational craft traditions.</p>
+</div>
+<div class="text-center reveal" style="transition-delay:.5s">
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent/20 flex items-center justify-center"><span class="font-serif text-2xl text-accent">5</span></div>
+<h4 class="font-serif text-base mb-2">Create</h4>
+<p class="text-xs text-cream/40 leading-relaxed">The handloom fabric is tailored into modern silhouettes — where heritage craft meets contemporary design for you.</p>
+</div>
+</div>
+</div>
+
+<!-- ===== USP CARDS ===== -->
+<div class="grid md:grid-cols-3 gap-6 mb-24">
+<div class="bg-cream/5 border border-cream/10 rounded-3xl p-8 md:p-10 text-center reveal" style="transition-delay:.1s">
+<div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-accent/10 flex items-center justify-center">
+<img src="https://vayomeie.com/assets/img/usp/usp-eco.png" alt="Eco Friendly" class="w-12 h-12 brightness-0 invert opacity-90">
+</div>
+<h4 class="font-serif text-xl mb-3">Eco-Friendly Colours</h4>
+<p class="text-sm text-cream/45 leading-relaxed">We colour our fabrics using only nature's palette — pomegranate peels, indigo leaves, madder root, and myrobalan. Zero synthetic dyes, zero chemical runoff, zero harm to waterways. Each colour tells the story of the earth it came from.</p>
+</div>
+<div class="bg-cream/5 border border-cream/10 rounded-3xl p-8 md:p-10 text-center reveal" style="transition-delay:.2s">
+<div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-accent/10 flex items-center justify-center">
+<img src="https://vayomeie.com/assets/img/usp/usp-breathable.png" alt="Breathable" class="w-12 h-12 brightness-0 invert opacity-90">
+</div>
+<h4 class="font-serif text-xl mb-3">Breathable Fabrics</h4>
+<p class="text-sm text-cream/45 leading-relaxed">Our handloom cotton and silk breathe with you — naturally temperature-regulating, moisture-wicking, and gentle on sensitive skin. Unlike power-loom fabrics, handloom weaving creates a loose, airy structure that feels like a second skin, perfect for Indian climates.</p>
+</div>
+<div class="bg-cream/5 border border-cream/10 rounded-3xl p-8 md:p-10 text-center reveal" style="transition-delay:.3s">
+<div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-accent/10 flex items-center justify-center">
+<img src="https://vayomeie.com/assets/img/usp/usp-silhouette.png" alt="Silhouettes" class="w-12 h-12 brightness-0 invert opacity-90">
+</div>
+<h4 class="font-serif text-xl mb-3">Modern Silhouettes</h4>
+<p class="text-sm text-cream/45 leading-relaxed">We bridge the gap between heritage craft and modern wardrobes. Every Vayomeie design is thoughtfully tailored — aline cuts, tiered skirts, puff sleeves, and halter necks — so you get the richness of handloom in silhouettes that feel effortlessly contemporary.</p>
+</div>
+</div>
+
+<!-- ===== NATURAL DYES DEEP DIVE ===== -->
+<div class="mb-20 reveal">
+<div class="text-center mb-12">
+<p class="text-xs uppercase tracking-[3px] text-accent mb-2">Nature's Palette</p>
+<h3 class="font-serif text-2xl md:text-4xl">Our Natural Dye Ingredients</h3>
+<p class="text-cream/40 mt-4 max-w-2xl mx-auto text-sm leading-relaxed">Every colour in a Vayomeie piece comes from the earth. No synthetic chemicals, no harmful runoff — just the timeless alchemy of plants, roots, and minerals that Indian artisans have perfected over centuries.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-5 md:gap-6">
+
+<!-- Indigo -->
+<div class="dye-card group bg-cream/5 border border-cream/10 rounded-3xl overflow-hidden reveal" style="transition-delay:.1s">
+<div class="aspect-[4/3] overflow-hidden"><img src="https://vayomeie.com/assets/img/raw-materials/indigo.jpg" alt="Indigo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+<div class="p-6">
+<h4 class="font-serif text-lg mb-2">Indigo</h4>
+<p class="text-xs text-cream/40 leading-relaxed">The king of natural dyes. Extracted from the Indigofera tinctoria plant through a meticulous fermentation process, indigo produces the iconic deep blues that have clothed India for millennia. Our artisans prepare the dye vat by fermenting indigo leaves with jaggery and slaked lime — a process that takes weeks to achieve the perfect shade.</p>
+</div>
+</div>
+
+<!-- Madder -->
+<div class="dye-card group bg-cream/5 border border-cream/10 rounded-3xl overflow-hidden reveal" style="transition-delay:.2s">
+<div class="aspect-[4/3] overflow-hidden"><img src="https://vayomeie.com/assets/img/raw-materials/madder.jpg" alt="Madder Root" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+<div class="p-6">
+<h4 class="font-serif text-lg mb-2">Madder Root</h4>
+<p class="text-xs text-cream/40 leading-relaxed">Rubia cordifolia, or Indian Madder, yields stunning reds, corals, and warm pinks. The roots are dried, ground, and carefully boiled to extract their rich pigment. Combined with different mordants, madder creates an extraordinary range — from soft rose to deep brick red — each shade uniquely beautiful and completely natural.</p>
+</div>
+</div>
+
+<!-- Myrobalan -->
+<div class="dye-card group bg-cream/5 border border-cream/10 rounded-3xl overflow-hidden reveal" style="transition-delay:.3s">
+<div class="aspect-[4/3] overflow-hidden"><img src="https://vayomeie.com/assets/img/raw-materials/myrobalan.jpg" alt="Myrobalan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+<div class="p-6">
+<h4 class="font-serif text-lg mb-2">Myrobalan</h4>
+<p class="text-xs text-cream/40 leading-relaxed">Terminalia chebula, known as Haritaki or Myrobalan, produces warm yellows and earthy greens. The dried fruit is one of Ayurveda's most revered herbs — and its dye is equally precious. When overdyed with indigo, myrobalan creates luminous greens; with iron, it shifts to olive and khaki, giving us a stunning palette of earth tones.</p>
+</div>
+</div>
+
+<!-- Pomegranate -->
+<div class="dye-card group bg-cream/5 border border-cream/10 rounded-3xl overflow-hidden reveal" style="transition-delay:.4s">
+<div class="aspect-[4/3] overflow-hidden"><img src="https://vayomeie.com/assets/img/raw-materials/pomegranate.jpg" alt="Pomegranate Peel" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+<div class="p-6">
+<h4 class="font-serif text-lg mb-2">Pomegranate Peel</h4>
+<p class="text-xs text-cream/40 leading-relaxed">The rind of the pomegranate fruit is a powerful natural dye, yielding golden yellows and rich olive greens. Rich in tannins, pomegranate peel acts as both dye and mordant, helping other colours adhere beautifully to the fabric. The warm teal and maroon pomegranate shades in our dresses come directly from this humble fruit's incredible pigment.</p>
+</div>
+</div>
+
+<!-- Iron & Jaggery -->
+<div class="dye-card group bg-cream/5 border border-cream/10 rounded-3xl overflow-hidden reveal" style="transition-delay:.5s">
+<div class="aspect-[4/3] overflow-hidden"><img src="https://vayomeie.com/assets/img/raw-materials/iron-jaggery.jpg" alt="Iron & Jaggery" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+<div class="p-6">
+<h4 class="font-serif text-lg mb-2">Iron & Jaggery</h4>
+<p class="text-xs text-cream/40 leading-relaxed">When iron rust meets jaggery (unrefined cane sugar), a magical reaction occurs — producing deep blacks, rich charcoals, and sultry greys. This traditional Indian dye technique, known as "Kashish," creates the darkest shades in our palette. The iron-jaggery mixture saddens other colours too, turning yellows into olive and pinks into moody mauves.</p>
+</div>
+</div>
+
+<!-- Alum -->
+<div class="dye-card group bg-cream/5 border border-cream/10 rounded-3xl overflow-hidden reveal" style="transition-delay:.6s">
+<div class="aspect-[4/3] overflow-hidden"><img src="https://vayomeie.com/assets/img/raw-materials/alum.jpg" alt="Alum" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+<div class="p-6">
+<h4 class="font-serif text-lg mb-2">Alum</h4>
+<p class="text-xs text-cream/40 leading-relaxed">Potassium aluminium sulfate, or alum, is nature's mordant — the bridge between fabric and dye. While alum itself produces only a faint cream tint, its true magic lies in its ability to fix natural dyes to fabric, ensuring colours remain vibrant wash after wash. It's the unsung hero of every naturally dyed garment, making the colours sing and last.</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===== HANDLOOM PROCESS DEEP DIVE ===== -->
+<div class="reveal">
+<div class="text-center mb-12">
+<p class="text-xs uppercase tracking-[3px] text-accent mb-2">Woven by Hand</p>
+<h3 class="font-serif text-2xl md:text-4xl">The Handloom Process</h3>
+<p class="text-cream/40 mt-4 max-w-2xl mx-auto text-sm leading-relaxed">Unlike power-loom fabrics that are mass-produced by machines, handloom fabric is woven manually on a traditional loom by skilled artisans. This slow, deliberate process creates fabric with a unique texture, breathability, and soul that machines simply cannot replicate.</p>
+</div>
+<div class="grid md:grid-cols-2 gap-8 items-center">
+<div class="space-y-6">
+<div class="flex gap-4 reveal-left" style="transition-delay:.1s">
+<div class="w-10 h-10 flex-shrink-0 rounded-xl bg-accent/20 flex items-center justify-center font-serif text-accent">1</div>
+<div><h5 class="font-serif text-base mb-1">Warping</h5><p class="text-xs text-cream/40 leading-relaxed">Yarn is measured and arranged lengthwise on the loom — the warp. This foundation must be perfectly tensioned, as any imbalance affects the entire fabric. Our artisans count each thread by hand.</p></div>
+</div>
+<div class="flex gap-4 reveal-left" style="transition-delay:.2s">
+<div class="w-10 h-10 flex-shrink-0 rounded-xl bg-accent/20 flex items-center justify-center font-serif text-accent">2</div>
+<div><h5 class="font-serif text-base mb-1">Drafting & Denting</h5><p class="text-xs text-cream/40 leading-relaxed">Each warp thread is individually threaded through heddles and the reed — a meticulous process that determines the weave pattern. A single mistake means starting over.</p></div>
+</div>
+<div class="flex gap-4 reveal-left" style="transition-delay:.3s">
+<div class="w-10 h-10 flex-shrink-0 rounded-xl bg-accent/20 flex items-center justify-center font-serif text-accent">3</div>
+<div><h5 class="font-serif text-base mb-1">Weaving</h5><p class="text-xs text-cream/40 leading-relaxed">The artisan operates the loom by hand and foot, passing the shuttle (carrying the weft yarn) back and forth through the warp. Each pass creates one row of fabric. A single saree-length can take 3–5 days to weave.</p></div>
+</div>
+<div class="flex gap-4 reveal-left" style="transition-delay:.4s">
+<div class="w-10 h-10 flex-shrink-0 rounded-xl bg-accent/20 flex items-center justify-center font-serif text-accent">4</div>
+<div><h5 class="font-serif text-base mb-1">Finishing</h5><p class="text-xs text-cream/40 leading-relaxed">The woven fabric is checked for uniformity, then washed and finished. Handloom fabric has a characteristic softness and texture that becomes even more beautiful with each wash.</p></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 reveal-right">
+<div class="rounded-2xl overflow-hidden aspect-[3/4]"><img src="https://vayomeie.com/assets/img/hero/craft-1.png" alt="Handloom Weaving" class="w-full h-full object-cover"></div>
+<div class="rounded-2xl overflow-hidden aspect-square mt-8"><img src="https://vayomeie.com/assets/img/hero/craft-2.png" alt="Natural Dyeing" class="w-full h-full object-cover"></div>
+<div class="rounded-2xl overflow-hidden aspect-square"><img src="https://vayomeie.com/assets/img/hero/craft-3.png" alt="Artisan at Work" class="w-full h-full object-cover"></div>
+<div class="rounded-2xl overflow-hidden aspect-[3/4] mt-8"><img src="https://vayomeie.com/assets/img/hero/craft-4.png" alt="Finished Fabric" class="w-full h-full object-cover"></div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ████████████████████████████████████████████████████████████ -->
+<!-- ==================== OUR STORY — FULL SECTION ==================== -->
+<!-- ████████████████████████████████████████████████████████████ -->
+<section class="py-20 md:py-28 px-4" id="story">
+<div class="max-w-[1400px] mx-auto">
+
+<!-- ===== BRAND ORIGIN ===== -->
+<div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center mb-24">
+<div class="reveal-left">
+<p class="text-xs uppercase tracking-[3px] text-accent mb-2">Our Story</p>
+<h2 class="font-serif text-3xl md:text-5xl mb-6">Woven with<br>Purpose & Love</h2>
+<p class="text-warm-500 leading-relaxed mb-5">Vayomeie was born from a deep reverence for India's textile heritage and a desire to bring handloom craft into modern wardrobes. We saw a generation of artisans whose extraordinary skills were going unrecognised — and a generation of women who wanted fashion that aligned with their values.</p>
+<p class="text-warm-500 leading-relaxed mb-5">We exist to bridge that gap. Every Vayomeie dress is a collaboration between artisan and designer, between tradition and modernity, between the earth that provides the dye and the woman who wears the dress.</p>
+<p class="text-warm-500 leading-relaxed mb-8">We don't follow trends. We create timeless pieces that honour the hands that made them and the earth that coloured them. Fashion should be beautiful — inside and out.</p>
+<div class="flex gap-8 mb-8">
+<div><p class="font-serif text-3xl text-accent number-stat">50+</p><p class="text-xs text-warm-400 uppercase tracking-wider mt-1">Artisans</p></div>
+<div><p class="font-serif text-3xl text-accent number-stat">100%</p><p class="text-xs text-warm-400 uppercase tracking-wider mt-1">Natural Dyes</p></div>
+<div><p class="font-serif text-3xl text-accent number-stat">0</p><p class="text-xs text-warm-400 uppercase tracking-wider mt-1">Chemicals</p></div>
+<div><p class="font-serif text-3xl text-accent number-stat">13</p><p class="text-xs text-warm-400 uppercase tracking-wider mt-1">Unique Styles</p></div>
+</div>
+<a href="#" class="btn-primary rounded-xl inline-block">Read Our Full Story</a>
+</div>
+<div class="relative reveal-right">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-4">
+<div class="rounded-3xl overflow-hidden aspect-[3/4]"><img src="https://vayomeie.com/assets/img/hero/craft-1.png" alt="Craft" class="w-full h-full object-cover"></div>
+<div class="rounded-3xl overflow-hidden aspect-square"><img src="https://vayomeie.com/assets/img/hero/craft-3.png" alt="Craft" class="w-full h-full object-cover"></div>
+</div>
+<div class="space-y-4 pt-8">
+<div class="rounded-3xl overflow-hidden aspect-square"><img src="https://vayomeie.com/assets/img/hero/craft-2.png" alt="Craft" class="w-full h-full object-cover"></div>
+<div class="rounded-3xl overflow-hidden aspect-[3/4]"><img src="https://vayomeie.com/assets/img/hero/craft-4.png" alt="Craft" class="w-full h-full object-cover"></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ===== MISSION & VISION ===== -->
+<div class="grid md:grid-cols-2 gap-8 mb-24 reveal">
+<div class="bg-sand rounded-3xl p-8 md:p-12">
+<div class="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center mb-6"><i class="fa-solid fa-compass text-xl text-accent"></i></div>
+<h3 class="font-serif text-2xl mb-4">Our Mission</h3>
+<p class="text-warm-500 leading-relaxed mb-4">To create beautiful, conscious fashion that empowers both the artisan who crafts it and the woman who wears it. We believe that what you wear should reflect who you are — thoughtful, intentional, and effortlessly elegant.</p>
+<p class="text-warm-500 leading-relaxed">Every Vayomeie piece is designed to be worn, loved, and kept for years — not discarded after a season. We're building a wardrobe of meaning, one handloom thread at a time.</p>
+</div>
+<div class="bg-sand rounded-3xl p-8 md:p-12">
+<div class="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center mb-6"><i class="fa-solid fa-eye text-xl text-accent"></i></div>
+<h3 class="font-serif text-2xl mb-4">Our Vision</h3>
+<p class="text-warm-500 leading-relaxed mb-4">A world where fashion celebrates craft over speed, substance over excess, and people over profit. We envision handloom artisans thriving with dignity and pride, their craft recognised and valued globally.</p>
+<p class="text-warm-500 leading-relaxed">We dream of a future where every woman can open her wardrobe and know that each piece was made with care — for the planet, for the artisan, and for her.</p>
+</div>
+</div>
+
+<!-- ===== VALUES ===== -->
+<div class="mb-24 reveal">
+<div class="text-center mb-12">
+<p class="text-xs uppercase tracking-[3px] text-accent mb-2">What We Stand For</p>
+<h3 class="font-serif text-2xl md:text-4xl">Our Values</h3>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+<div class="bg-white rounded-3xl p-6 md:p-8 text-center border border-warm-100 reveal-scale" style="transition-delay:.1s">
+<div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-seedling text-xl text-accent"></i></div>
+<h5 class="font-serif text-base mb-2">Sustainability</h5>
+<p class="text-xs text-warm-500 leading-relaxed">From natural dyes to plastic-free packaging, every decision we make puts the planet first.</p>
+</div>
+<div class="bg-white rounded-3xl p-6 md:p-8 text-center border border-warm-100 reveal-scale" style="transition-delay:.2s">
+<div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-handshake text-xl text-accent"></i></div>
+<h5 class="font-serif text-base mb-2">Fair Trade</h5>
+<p class="text-xs text-warm-500 leading-relaxed">We pay our artisans fairly and directly, ensuring their craft sustains their families and communities.</p>
+</div>
+<div class="bg-white rounded-3xl p-6 md:p-8 text-center border border-warm-100 reveal-scale" style="transition-delay:.3s">
+<div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-gem text-xl text-accent"></i></div>
+<h5 class="font-serif text-base mb-2">Craft Preservation</h5>
+<p class="text-xs text-warm-500 leading-relaxed">We keep traditional handloom and natural dyeing techniques alive — not as museum pieces, but as living, evolving craft.</p>
+</div>
+<div class="bg-white rounded-3xl p-6 md:p-8 text-center border border-warm-100 reveal-scale" style="transition-delay:.4s">
+<div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-heart text-xl text-accent"></i></div>
+<h5 class="font-serif text-base mb-2">Conscious Design</h5>
+<p class="text-xs text-warm-500 leading-relaxed">Every silhouette, every stitch, every colour is intentional — designed to be timeless, not trendy.</p>
+</div>
+</div>
+</div>
+
+<!-- ===== ARTISAN STORIES ===== -->
+<div class="mb-24 reveal">
+<div class="text-center mb-12">
+<p class="text-xs uppercase tracking-[3px] text-accent mb-2">The Hands Behind the Craft</p>
+<h3 class="font-serif text-2xl md:text-4xl">Our Artisans</h3>
+<p class="text-warm-500 mt-4 max-w-2xl mx-auto text-sm leading-relaxed">Behind every Vayomeie dress is a pair of hands that has spent decades mastering their craft. Our artisans are not just makers — they are custodians of a living tradition that stretches back generations. We work directly with weaving communities across India, ensuring fair wages, safe working conditions, and the respect their extraordinary skills deserve.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="bg-sand rounded-3xl overflow-hidden reveal" style="transition-delay:.1s">
+<div class="aspect-[4/3] overflow-hidden"><img src="https://vayomeie.com/assets/img/hero/craft-4.png" alt="Master Weaver" class="w-full h-full object-cover"></div>
+<div class="p-6">
+<h4 class="font-serif text-lg mb-1">The Weavers</h4>
+<p class="text-xs text-warm-500 leading-relaxed">Our master weavers have inherited their craft from their parents and grandparents. Sitting at the handloom, they create fabric with a rhythm and precision that only decades of practice can produce. Each weaver can create 2–3 metres of fabric per day — a slow, meditative process that results in fabric of extraordinary quality and character.</p>
+</div>
+</div>
+<div class="bg-sand rounded-3xl overflow-hidden reveal" style="transition-delay:.2s">
+<div class="aspect-[4/3] overflow-hidden"><img src="https://vayomeie.com/assets/img/hero/craft-2.png" alt="Natural Dyer" class="w-full h-full object-cover"></div>
+<div class="p-6">
+<h4 class="font-serif text-lg mb-1">The Dyers</h4>
+<p class="text-xs text-warm-500 leading-relaxed">Our natural dye artisans are alchemists — they understand the intimate relationship between plants, minerals, water, and fabric. They know that indigo needs a full moon, that pomegranate yields more colour in summer, and that iron transforms colours like magic. This knowledge, passed down through generations, cannot be found in any textbook.</p>
+</div>
+</div>
+<div class="bg-sand rounded-3xl overflow-hidden reveal" style="transition-delay:.3s">
+<div class="aspect-[4/3] overflow-hidden"><img src="https://vayomeie.com/assets/img/hero/craft-3.png" alt="Block Printer" class="w-full h-full object-cover"></div>
+<div class="p-6">
+<h4 class="font-serif text-lg mb-1">The Print Makers</h4>
+<p class="text-xs text-warm-500 leading-relaxed">The floral and motif prints on our dresses are created through traditional block printing and hand-painting techniques. Each motif is applied by hand, one at a time, creating slight variations that make every piece uniquely yours. This human touch is what makes handcrafted fashion so special — no two pieces are ever exactly alike.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ===== SUSTAINABILITY COMMITMENT ===== -->
+<div class="mb-24 reveal">
+<div class="text-center mb-12">
+<p class="text-xs uppercase tracking-[3px] text-accent mb-2">Our Promise</p>
+<h3 class="font-serif text-2xl md:text-4xl">Sustainability Commitment</h3>
+</div>
+<div class="relative bg-sand rounded-[32px] overflow-hidden">
+<div class="absolute inset-0 opacity-5"><img src="https://vayomeie.com/assets/img/hero/hero-4.jpg" class="w-full h-full object-cover"></div>
+<div class="relative z-10 p-8 md:p-14">
+<div class="grid md:grid-cols-2 gap-8">
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="w-10 h-10 flex-shrink-0 rounded-xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-droplet text-accent text-sm"></i></div>
+<div><h5 class="font-serif text-base mb-1">Zero Chemical Dyes</h5><p class="text-xs text-warm-500 leading-relaxed">All our colours come from plants, roots, fruits, and minerals. We never use synthetic or azo dyes, keeping our waterways clean and our artisans safe from harmful chemical exposure.</p></div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 flex-shrink-0 rounded-xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-recycle text-accent text-sm"></i></div>
+<div><h5 class="font-serif text-base mb-1">Minimal Waste</h5><p class="text-xs text-warm-500 leading-relaxed">We minimise fabric waste through careful pattern cutting and repurpose scraps into accessories and packaging. Our goal is zero textile waste to landfill.</p></div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 flex-shrink-0 rounded-xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-box-open text-accent text-sm"></i></div>
+<div><h5 class="font-serif text-base mb-1">Eco Packaging</h5><p class="text-xs text-warm-500 leading-relaxed">Your order arrives in recycled, biodegradable packaging — no plastic, no excess. Even our tissue paper is plantable, embedded with wildflower seeds.</p></div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="w-10 h-10 flex-shrink-0 rounded-xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-hand-holding-heart text-accent text-sm"></i></div>
+<div><h5 class="font-serif text-base mb-1">Fair Wages</h5><p class="text-xs text-warm-500 leading-relaxed">We pay our artisans 40–60% above market rates. Fair compensation isn't charity — it's respect for the extraordinary skill and labour that goes into every piece.</p></div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 flex-shrink-0 rounded-xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-rotate text-accent text-sm"></i></div>
+<div><h5 class="font-serif text-base mb-1">Slow Fashion</h5><p class="text-xs text-warm-500 leading-relaxed">We produce in small batches, never over-manufacturing. Each piece is made to be worn and loved for years, challenging the throwaway culture of fast fashion.</p></div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 flex-shrink-0 rounded-xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-earth-asia text-accent text-sm"></i></div>
+<div><h5 class="font-serif text-base mb-1">Carbon Conscious</h5><p class="text-xs text-warm-500 leading-relaxed">Handloom weaving uses no electricity. Natural dyeing uses no petrochemicals. By choosing Vayomeie, you're choosing fashion with a dramatically lower carbon footprint.</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ===== HOW WE DYE — ACCORDION ===== -->
+<div class="reveal">
+<div class="text-center mb-12">
+<p class="text-xs uppercase tracking-[3px] text-accent mb-2">Deep Dive</p>
+<h3 class="font-serif text-2xl md:text-4xl">How We Dye Without Harming the Earth</h3>
+<p class="text-warm-500 mt-4 max-w-2xl mx-auto text-sm leading-relaxed">The textile industry is one of the world's biggest polluters, with chemical dyes poisoning rivers and harming communities. At Vayomeie, we're proving that beautiful colour doesn't have to cost the earth. Here's how our natural dyeing process works — from plant to fabric.</p>
+</div>
+<div class="max-w-3xl mx-auto space-y-3">
+
+<div class="accordion-item bg-white border border-warm-100 rounded-2xl overflow-hidden open" onclick="toggleAccordion(this)">
+<div class="flex items-center justify-between p-5 cursor-pointer">
+<div class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center font-serif text-accent text-sm">1</span><h5 class="font-serif text-base">Preparing the Fabric</h5></div>
+<i class="fa-solid fa-chevron-down text-xs text-warm-400 accordion-icon"></i>
+</div>
+<div class="accordion-content px-5 pb-5">
+<p class="text-sm text-warm-500 leading-relaxed pl-11">Before dyeing, the fabric must be scoured and mordanted. Scouring removes any oils or residues from the weaving process. Mordanting — typically with alum — prepares the fibres to bond with natural dyes. This step is crucial: without proper mordanting, natural colours simply wash out. Our artisans prepare each batch by hand, ensuring the fabric is perfectly primed to receive nature's colours.</p>
+</div>
+</div>
+
+<div class="accordion-item bg-white border border-warm-100 rounded-2xl overflow-hidden" onclick="toggleAccordion(this)">
+<div class="flex items-center justify-between p-5 cursor-pointer">
+<div class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center font-serif text-accent text-sm">2</span><h5 class="font-serif text-base">Extracting the Dye</h5></div>
+<i class="fa-solid fa-chevron-down text-xs text-warm-400 accordion-icon"></i>
+</div>
+<div class="accordion-content px-5 pb-5">
+<p class="text-sm text-warm-500 leading-relaxed pl-11">Dye extraction methods vary by ingredient. Indigo leaves are fermented in an alkaline vat for days. Pomegranate rinds are dried, crushed, and boiled for hours. Madder root is soaked overnight before being gently simmered. Iron scrap is soaked in water with jaggery for weeks to create "Kashish" — the traditional black dye. Each extraction is an art form, with timing, temperature, and pH all affecting the final shade.</p>
+</div>
+</div>
+
+<div class="accordion-item bg-white border border-warm-100 rounded-2xl overflow-hidden" onclick="toggleAccordion(this)">
+<div class="flex items-center justify-between p-5 cursor-pointer">
+<div class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center font-serif text-accent text-sm">3</span><h5 class="font-serif text-base">The Dyeing Process</h5></div>
+<i class="fa-solid fa-chevron-down text-xs text-warm-400 accordion-icon"></i>
+</div>
+<div class="accordion-content px-5 pb-5">
+<p class="text-sm text-warm-500 leading-relaxed pl-11">The mordanted fabric is immersed in the dye bath — sometimes once, sometimes multiple times, depending on the desired depth of colour. The fabric is gently moved to ensure even uptake, then removed and allowed to oxidise. This is where the magic happens: indigo-dipped fabric emerges yellow-green and transforms to blue before your eyes as it reacts with oxygen. Multiple dips create deeper, richer shades.</p>
+</div>
+</div>
+
+<div class="accordion-item bg-white border border-warm-100 rounded-2xl overflow-hidden" onclick="toggleAccordion(this)">
+<div class="flex items-center justify-between p-5 cursor-pointer">
+<div class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center font-serif text-accent text-sm">4</span><h5 class="font-serif text-base">Washing & Finishing</h5></div>
+<i class="fa-solid fa-chevron-down text-xs text-warm-400 accordion-icon"></i>
+</div>
+<div class="accordion-content px-5 pb-5">
+<p class="text-sm text-warm-500 leading-relaxed pl-11">After dyeing, the fabric is thoroughly washed to remove any unfixed dye. This wastewater is safe — it contains only plant matter and minerals, unlike the toxic effluent of synthetic dyeing. The fabric is then dried in the sun, which further sets the colour naturally. Sun-dried fabric has a subtle warmth and luminosity that machine-dried fabric simply cannot match.</p>
+</div>
+</div>
+
+<div class="accordion-item bg-white border border-warm-100 rounded-2xl overflow-hidden" onclick="toggleAccordion(this)">
+<div class="flex items-center justify-between p-5 cursor-pointer">
+<div class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center font-serif text-accent text-sm">5</span><h5 class="font-serif text-base">The Beauty of Natural Variation</h5></div>
+<i class="fa-solid fa-chevron-down text-xs text-warm-400 accordion-icon"></i>
+</div>
+<div class="accordion-content px-5 pb-5">
+<p class="text-sm text-warm-500 leading-relaxed pl-11">Because natural dyes are living colours, each batch has subtle variations — slightly different depending on the season the plant was harvested, the water used, even the weather that day. Far from being a flaw, this is what makes naturally dyed fabric so special. Your Vayomeie dress is truly one of a kind — no two pieces are ever exactly the same. These variations are a mark of authenticity, a signature of the human hands and natural elements that created it.</p>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ████████████████████████████████████████████████████████████ -->
+<!-- ==================== SOCIAL PROOF ==================== -->
+<!-- ████████████████████████████████████████████████████████████ -->
+<section class="py-20 md:py-28 px-4 bg-sand">
+<div class="max-w-[1400px] mx-auto">
+<div class="text-center mb-16 reveal"><p class="text-xs uppercase tracking-[3px] text-accent mb-2">Loved By You</p><h2 class="font-serif text-3xl md:text-5xl">What Our Customers Say</h2></div>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="bg-white rounded-3xl p-8 reveal" style="transition-delay:.1s">
+<div class="flex text-accent mb-4"><i class="fa-solid fa-star text-sm"></i><i class="fa-solid fa-star text-sm"></i><i class="fa-solid fa-star text-sm"></i><i class="fa-solid fa-star text-sm"></i><i class="fa-solid fa-star text-sm"></i></div>
+<p class="text-warm-600 leading-relaxed mb-6">"The fabric quality is unbelievable. I've never felt cotton this soft. And knowing it's naturally dyed makes it even more special. My Vayomeie dress is now my most treasured piece."</p>
+<div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center font-serif text-accent">P</div><div><p class="text-sm font-medium">Priya M.</p><p class="text-xs text-warm-400">Verified Buyer · Halter Neck Tiered Dress</p></div></div>
+</div>
+<div class="bg-white rounded-3xl p-8 reveal" style="transition-delay:.2s">
+<div class="flex text-accent mb-4"><i class="fa-solid fa-star text-sm"></i><i class="fa-solid fa-star text-sm"></i><i class="fa-solid fa-star text-sm"></i><i class="fa-solid fa-star text-sm"></i><i class="fa-solid fa-star text-sm"></i></div>
+<p class="text-warm-600 leading-relaxed mb-6">"I ordered the Puff Sleeve Dress and I'm obsessed! The fit is perfect, the print is even more beautiful in person, and it arrived so nicely packaged. Will definitely order again."</p>
+<div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center font-serif text-accent">A</div><div><p class="text-sm font-medium">Ananya S.</p><p class="text-xs text-warm-400">Verified Buyer · Aline Ruched Puff-Sleeve Dress</p></div></div>
+</div>
+<div class="bg-white rounded-3xl p-8 reveal" style="transition-delay:.3s">
+<div class="flex text-accent mb-4"><i class="fa-solid fa-star text-sm"></i><i class="fa-solid fa-star text-sm"></i><i class="fa-solid fa-star text-sm"></i><i class="fa-solid fa-star text-sm"></i><i class="fa-regular fa-star text-sm"></i></div>
+<p class="text-warm-600 leading-relaxed mb-6">"Finally a brand that combines sustainability with style! The natural dye colour has a depth you just don't get from synthetic dyes. Got so many compliments at a brunch!"</p>
+<div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center font-serif text-accent">R</div><div><p class="text-sm font-medium">Riya K.</p><p class="text-xs text-warm-400">Verified Buyer · V-Neck Front-Slit Aline Dress</p></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ████████████████████████████████████████████████████████████ -->
+<!-- ==================== BLOG / JOURNAL ==================== -->
+<!-- ████████████████████████████████████████████████████████████ -->
+<section class="py-20 md:py-28 px-4" id="journal">
+<div class="max-w-[1400px] mx-auto">
+<div class="flex items-end justify-between mb-12 reveal">
+<div><p class="text-xs uppercase tracking-[3px] text-accent mb-2">From the Journal</p><h2 class="font-serif text-3xl md:text-5xl">Stories & Guides</h2></div>
+<a href="#" class="hidden md:flex items-center gap-2 text-sm font-medium hover:text-accent transition-colors group">Read All <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i></a>
+</div>
+<div class="grid md:grid-cols-2 gap-6">
+<div class="group cursor-pointer reveal-left">
+<div class="overflow-hidden rounded-3xl aspect-[16/10] mb-5"><img src="https://vayomeie.com/assets/img/blog/saree-gift-set.jpg" alt="Saree Gift" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+<p class="text-xs text-accent uppercase tracking-wider mb-2">Gifting</p>
+<h3 class="font-serif text-xl md:text-2xl mb-2 group-hover:text-accent transition-colors">The Perfect Saree Gift: A Guide to Gifting Handloom</h3>
+<p class="text-sm text-warm-500">A thoughtful guide to choosing handloom gifts that carry meaning, tradition, and love — for the women who appreciate craftsmanship.</p>
+</div>
+<div class="group cursor-pointer reveal-right">
+<div class="overflow-hidden rounded-3xl aspect-[16/10] mb-5"><img src="https://vayomeie.com/assets/img/blog/lifestyle-friends.jpg" alt="Conscious Wardrobe" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+<p class="text-xs text-accent uppercase tracking-wider mb-2">Lifestyle</p>
+<h3 class="font-serif text-xl md:text-2xl mb-2 group-hover:text-accent transition-colors">How to Build a Conscious Wardrobe: 5 Simple Steps</h3>
+<p class="text-sm text-warm-500">Transform your closet into a curated collection of meaningful, sustainable pieces that reflect who you truly are.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ████████████████████████████████████████████████████████████ -->
+<!-- ==================== CARE GUIDE ==================== -->
+<!-- ████████████████████████████████████████████████████████████ -->
+<section class="py-16 px-4 bg-sand reveal">
+<div class="max-w-[1400px] mx-auto">
+<div class="text-center mb-10">
+<p class="text-xs uppercase tracking-[3px] text-accent mb-2">Care for Your Handloom</p>
+<h3 class="font-serif text-2xl md:text-3xl">Caring for Naturally Dyed Fabric</h3>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-white rounded-2xl p-5 text-center">
+<div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-hand-sparkles text-accent"></i></div>
+<h5 class="font-serif text-sm mb-1">Hand Wash Only</h5>
+<p class="text-xs text-warm-500">Gentle hand wash in cold water with mild soap preserves the natural colours.</p>
+</div>
+<div class="bg-white rounded-2xl p-5 text-center">
+<div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-ban text-accent"></i></div>
+<h5 class="font-serif text-sm mb-1">No Harsh Detergents</h5>
+<p class="text-xs text-warm-500">Avoid bleach, strong detergents, and chemical stain removers — they strip natural dyes.</p>
+</div>
+<div class="bg-white rounded-2xl p-5 text-center">
+<div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-sun text-accent"></i></div>
+<h5 class="font-serif text-sm mb-1">Dry in Shade</h5>
+<p class="text-xs text-warm-500">Direct sunlight can fade natural colours. Dry your garment inside out in the shade.</p>
+</div>
+<div class="bg-white rounded-2xl p-5 text-center">
+<div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-accent/10 flex items-center justify-center"><i class="fa-solid fa-shirt text-accent"></i></div>
+<h5 class="font-serif text-sm mb-1">Gets Softer With Time</h5>
+<p class="text-xs text-warm-500">Handloom cotton becomes softer and more beautiful with every wash — it loves you back.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ████████████████████████████████████████████████████████████ -->
+<!-- ==================== NEWSLETTER ==================== -->
+<!-- ████████████████████████████████████████████████████████████ -->
+<section class="py-20 md:py-28 px-4">
+<div class="max-w-[1400px] mx-auto">
+<div class="relative bg-warm-900 rounded-[32px] overflow-hidden p-10 md:p-20 text-center text-cream">
+<div class="absolute inset-0 opacity-10"><img src="https://vayomeie.com/assets/img/hero/craft-1.png" class="w-full h-full object-cover"></div>
+<div class="relative z-10 reveal">
+<p class="text-xs uppercase tracking-[3px] text-accent mb-2">Stay Connected</p>
+<h2 class="font-serif text-3xl md:text-5xl mb-4">Join the Vayomeie World</h2>
+<p class="text-cream/60 max-w-lg mx-auto mb-8">Be the first to know about new arrivals, exclusive offers, and stories from our artisans. Plus, get 10% off your first order.</p>
+<div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+<input type="email" placeholder="Enter your email" class="flex-1 bg-white/10 border border-cream/20 rounded-xl px-5 py-3.5 text-sm text-cream placeholder:text-cream/40 focus:border-accent transition-colors" id="newsletterEmail">
+<button onclick="subscribeNewsletter()" class="bg-accent hover:bg-accent/80 text-cream px-8 py-3.5 rounded-xl text-sm uppercase tracking-wider font-medium transition-colors">Subscribe</button>
+</div>
+<p class="text-xs text-cream/30 mt-4">By subscribing, you agree to our Privacy Policy. Unsubscribe anytime.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== HERITAGE MARQUEE ==================== -->
+<div class="py-4 text-accent overflow-hidden">
+<div class="marquee"><div class="marquee-inner flex items-center">
+<span class="font-serif text-lg mx-6">Qutub Minar</span><span class="text-warm-300 mx-2">✦</span>
+<span class="font-serif text-lg mx-6">Charminar</span><span class="text-warm-300 mx-2">✦</span>
+<span class="font-serif text-lg mx-6">India Gate</span><span class="text-warm-300 mx-2">✦</span>
+<span class="font-serif text-lg mx-6">Hawa Mahal</span><span class="text-warm-300 mx-2">✦</span>
+<span class="font-serif text-lg mx-6">Mysore Palace</span><span class="text-warm-300 mx-2">✦</span>
+<span class="font-serif text-lg mx-6">Sanchi Stupa</span><span class="text-warm-300 mx-2">✦</span>
+<span class="font-serif text-lg mx-6">Taj Mahal</span><span class="text-warm-300 mx-2">✦</span>
+<span class="font-serif text-lg mx-6">Lotus Temple</span><span class="text-warm-300 mx-2">✦</span>
+<span class="font-serif text-lg mx-6">Qutub Minar</span><span class="text-warm-300 mx-2">✦</span>
+<span class="font-serif text-lg mx-6">Charminar</span><span class="text-warm-300 mx-2">✦</span>
+</div></div>
+</div>
+
+<!-- ████████████████████████████████████████████████████████████ -->
+<!-- ==================== FOOTER ==================== -->
+<!-- ████████████████████████████████████████████████████████████ -->
+<footer class="bg-warm-900 text-cream pt-16 pb-24 md:pb-12 px-4">
+<div class="max-w-[1400px] mx-auto">
+<div class="grid grid-cols-2 md:grid-cols-5 gap-10 mb-16">
+<div class="col-span-2 md:col-span-1">
+<img src="https://vayomeie.com/assets/img/logo/vayomeie_small_logo_HD.png" alt="Vayomeie" class="h-10 brightness-0 invert mb-4">
+<p class="text-sm text-cream/50 leading-relaxed mb-4">Naturally dyed, handloom woven fashion for the conscious woman.</p>
+<div class="flex gap-4"><a href="#" class="w-9 h-9 rounded-full border border-cream/20 flex items-center justify-center hover:bg-accent hover:border-accent transition-all"><i class="fa-brands fa-instagram text-sm"></i></a><a href="#" class="w-9 h-9 rounded-full border border-cream/20 flex items-center justify-center hover:bg-accent hover:border-accent transition-all"><i class="fa-brands fa-facebook-f text-sm"></i></a><a href="#" class="w-9 h-9 rounded-full border border-cream/20 flex items-center justify-center hover:bg-accent hover:border-accent transition-all"><i class="fa-brands fa-pinterest-p text-sm"></i></a><a href="#" class="w-9 h-9 rounded-full border border-cream/20 flex items-center justify-center hover:bg-accent hover:border-accent transition-all"><i class="fa-brands fa-youtube text-sm"></i></a></div>
+</div>
+<div><h4 class="font-serif text-base mb-4">Shop</h4><div class="space-y-2.5"><a href="#" class="block text-sm text-cream/50 hover:text-accent transition-colors">New Arrivals</a><a href="#" class="block text-sm text-cream/50 hover:text-accent transition-colors">Dresses</a><a href="#" class="block text-sm text-cream/50 hover:text-accent transition-colors">Collections</a><a href="#" class="block text-sm text-cream/50 hover:text-accent transition-colors">Best Sellers</a><a href="#" class="block text-sm text-cream/50 hover:text-accent transition-colors">Sale</a></div></div>
+<div><h4 class="font-serif text-base mb-4">About</h4><div class="space-y-2.5"><a href="#story" class="block text-sm text-cream/50 hover:text-accent transition-colors">Our Story</a><a href="#craft" class="block text-sm text-cream/50 hover:text-accent transition-colors">Our Craft</a><a href="#craft" class="block text-sm text-cream/50 hover:text-accent transition-colors">Natural Dyes</a><a href="#story" class="block text-sm text-cream/50 hover:text-accent transition-colors">Artisan Partners</a><a href="#journal" class="block text-sm text-cream/50 hover:text-accent transition-colors">Journal</a></div></div>
+<div><h4 class="font-serif text-base mb-4">Sustainability</h4><div class="space-y-2.5"><a href="#story" class="block text-sm text-cream/50 hover:text-accent transition-colors">Our Commitment</a><a href="#craft" class="block text-sm text-cream/50 hover:text-accent transition-colors">Dye Process</a><a href="#" class="block text-sm text-cream/50 hover:text-accent transition-colors">Eco Packaging</a><a href="#" class="block text-sm text-cream/50 hover:text-accent transition-colors">Fair Trade</a></div></div>
+<div><h4 class="font-serif text-base mb-4">Help</h4><div class="space-y-2.5"><a href="#" class="block text-sm text-cream/50 hover:text-accent transition-colors">Size Guide</a><a href="#" class="block text-sm text-cream/50 hover:text-accent transition-colors">Shipping & Returns</a><a href="#" class="block text-sm text-cream/50 hover:text-accent transition-colors">Care Instructions</a><a href="#" class="block text-sm text-cream/50 hover:text-accent transition-colors">Contact Us</a><a href="#" class="block text-sm text-cream/50 hover:text-accent transition-colors">FAQs</a></div></div>
+</div>
+<div class="border-t border-cream/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-xs text-cream/30">&copy; 2025 Vayomeie. All rights reserved. Crafted with love in India.</p>
+<div class="flex gap-4"><a href="#" class="text-xs text-cream/30 hover:text-cream/50 transition-colors">Privacy Policy</a><a href="#" class="text-xs text-cream/30 hover:text-cream/50 transition-colors">Terms of Service</a><a href="#" class="text-xs text-cream/30 hover:text-cream/50 transition-colors">Refund Policy</a></div>
+</div>
+</div>
+</footer>
+
+<!-- Mobile Bottom Nav -->
+<div class="mobile-nav justify-around items-center">
+<a href="#" class="flex flex-col items-center py-1 text-warm-900"><i class="fa-solid fa-house text-lg"></i><span class="text-[10px] mt-0.5">Home</span></a>
+<button onclick="toggleSearch()" class="flex flex-col items-center py-1 text-warm-500"><i class="fa-solid fa-magnifying-glass text-lg"></i><span class="text-[10px] mt-0.5">Search</span></button>
+<button onclick="toggleWishlistDrawer()" class="flex flex-col items-center py-1 text-warm-500 relative"><i class="fa-regular fa-heart text-lg"></i><span class="text-[10px] mt-0.5">Wishlist</span></button>
+<button onclick="toggleCart()" class="flex flex-col items-center py-1 text-warm-500 relative"><i class="fa-solid fa-bag-shopping text-lg"></i><span class="text-[10px] mt-0.5">Bag</span><span class="cart-count-m absolute -top-0.5 right-1 w-4 h-4 bg-accent text-white text-[8px] rounded-full flex items-center justify-center">0</span></button>
+<a href="#" class="flex flex-col items-center py-1 text-warm-500"><i class="fa-regular fa-user text-lg"></i><span class="text-[10px] mt-0.5">Account</span></a>
+</div>
+
+<!-- Toast -->
+<div class="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-[1100] bg-warm-900 text-cream px-6 py-3 rounded-xl text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4" id="toast"><span id="toastMsg"></span></div>
+
+<script>
+// ============ PRODUCT DATA ============
+const products = [
+  {id:1,name:"V-Neck Front-Slit Aline Dress",variant:"Teal Blue Pomegranate",price:3499,origPrice:4299,category:"dress",badge:"New",sizes:["XS","S","M","L","XL"],colors:["#3B6B5E","#8B4513"],images:["https://vayomeie.com/assets/img/products/6a02bd594c27c-dsc09060.jpg","https://vayomeie.com/assets/img/products/6a008c4730fd9-dsc09068.jpg","https://vayomeie.com/assets/img/products/6a008c5c2cc0b-dsc09082.jpg","https://vayomeie.com/assets/img/products/6a008c5c5c9ec-dsc09083.jpg","https://vayomeie.com/assets/img/products/6a02bd59e9153-dsc09077.jpg"],url:"https://vayomeie.com/product/v-neck-front-slit-aline-dress-teal-blue-pomegranate"},
+  {id:2,name:"Caphands Alia-Cut Dress",variant:"Brown – Maroon Floral",price:3499,origPrice:null,category:"dress",badge:"Bestseller",sizes:["XS","S","M","L","XL"],colors:["#6B3A2A","#8B6914"],images:["https://vayomeie.com/assets/img/products/6a02c1117a535-dsc09390.jpg","https://vayomeie.com/assets/img/products/VAY-IND-004/03.jpg","https://vayomeie.com/assets/img/products/VAY-IND-004/04.jpg","https://vayomeie.com/assets/img/products/VAY-IND-004/06.jpg","https://vayomeie.com/assets/img/products/VAY-IND-004/07.jpg"],url:"https://vayomeie.com/product/caphands-alia-cut-dress-brown-maroon-floral"},
+  {id:3,name:"Hem-Tiered Aline Dress",variant:"Red-Cream Floral",price:3799,origPrice:null,category:"dress",badge:"New",sizes:["XS","S","M","L","XL"],colors:["#B22222","#FFF8DC"],images:["https://vayomeie.com/assets/img/products/6a02c751c39ab-dsc09057.jpg","https://vayomeie.com/assets/img/products/VAY-IND-010/01.jpg","https://vayomeie.com/assets/img/products/VAY-IND-010/02.jpg"],url:"https://vayomeie.com/product/hem-tiered-aline-dress-red-cream-floral"},
+  {id:4,name:"A-Line Motif Printed Maxi Dress",variant:"Black",price:2999,origPrice:3699,category:"dress",badge:"Sale",sizes:["S","M","L","XL"],colors:["#1A1A1A"],images:["https://vayomeie.com/assets/img/products/6a0c713fbb8b1-img9472-cmpr.jpg","https://vayomeie.com/assets/img/products/6a0c713f54fe4-img9474-cmpr.jpg","https://vayomeie.com/assets/img/products/6a0c7140a18d2-img9464-cmpr.jpg","https://vayomeie.com/assets/img/products/6a0c714115fb2-img9456-cmpr.jpg"],url:"https://vayomeie.com/product/a-line-motif-printed-maxi-dress-black"},
+  {id:5,name:"Halter Neck Tiered Dress",variant:"Cream-Elephant",price:3499,origPrice:null,category:"dress",badge:"",sizes:["XS","S","M","L","XL"],colors:["#FFF8DC","#808080"],images:["https://vayomeie.com/assets/img/products/6a02b8395d970-dsc09098.jpg","https://vayomeie.com/assets/img/products/6a02b8f80f1e9-dsc09103.jpg","https://vayomeie.com/assets/img/products/6a02b8f885cb6-dsc09117.jpg","https://vayomeie.com/assets/img/products/6a02b9a8b9946-dsc09085.jpg","https://vayomeie.com/assets/img/products/6a02ba37312f7-dsc09106.jpg"],url:"https://vayomeie.com/product/halter-neck-tiered-dress-cream-elephant-2"},
+  {id:6,name:"Halter Neck Tiered Dress",variant:"Blue-Elephant",price:3499,origPrice:null,category:"dress",badge:"",sizes:["XS","S","M","L","XL"],colors:["#4169E1","#808080"],images:["https://vayomeie.com/assets/img/products/6a02bb26811dd-dsc09118.jpg","https://vayomeie.com/assets/img/products/6a02bb26b4654-dsc09122.jpg","https://vayomeie.com/assets/img/products/6a02bb26e3e20-dsc09135.jpg","https://vayomeie.com/assets/img/products/6a02bb97d223a-dsc09141.jpg","https://vayomeie.com/assets/img/products/6a02bc90e9915-dsc09134.jpg"],url:"https://vayomeie.com/product/halter-neck-tiered-dress-blue-elephant"},
+  {id:7,name:"Halter Neck Tiered Dress",variant:"Black Flowers Floral",price:3499,origPrice:null,category:"dress",badge:"Bestseller",sizes:["XS","S","M","L","XL"],colors:["#1A1A1A","#FF69B4"],images:["https://vayomeie.com/assets/img/products/6a02beb4ab164-dsc09153.jpg","https://vayomeie.com/assets/img/products/VAY-IND-003/04.jpg","https://vayomeie.com/assets/img/products/VAY-IND-003/05.jpg","https://vayomeie.com/assets/img/products/6a02beb4d93ab-dsc09164.jpg","https://vayomeie.com/assets/img/products/6a02beb518855-dsc09168.jpg","https://vayomeie.com/assets/img/products/6a02beb572a17-dsc09219.jpg"],url:"https://vayomeie.com/product/halter-neck-tiered-dress-black-flowers-floral"},
+  {id:8,name:"Hem-Tiered Aline Dress",variant:"Cream – Green Leaf",price:3799,origPrice:null,category:"dress",badge:"New",sizes:["XS","S","M","L","XL"],colors:["#FFF8DC","#228B22"],images:["https://vayomeie.com/assets/img/products/6a02c27ea5b38-dsc09709.jpg","https://vayomeie.com/assets/img/products/VAY-IND-005/03.jpg","https://vayomeie.com/assets/img/products/VAY-IND-005/04.jpg","https://vayomeie.com/assets/img/products/VAY-IND-005/05.jpg","https://vayomeie.com/assets/img/products/6a02c27f96365-dsc09720.jpg","https://vayomeie.com/assets/img/products/6a02c280c71ef-dsc09767.jpg"],url:"https://vayomeie.com/product/hem-tiered-aline-dress-cream-green-leaf"},
+  {id:9,name:"Aline Ruched Puff-Sleeve Dress",variant:"Red-Cream Floral",price:3799,origPrice:null,category:"puff",badge:"",sizes:["XS","S","M","L","XL"],colors:["#B22222","#FFF8DC"],images:["https://vayomeie.com/assets/img/products/6a02c48ae00d5-dsc09317.jpg","https://vayomeie.com/assets/img/products/VAY-IND-006/02.jpg","https://vayomeie.com/assets/img/products/VAY-IND-006/04.jpg","https://vayomeie.com/assets/img/products/VAY-IND-006/08.jpg"],url:"https://vayomeie.com/product/aline-ruched-puff-sleeve-dress-red-cream-floral"},
+  {id:10,name:"Aline Ruched Puff-Sleeve Dress",variant:"Cream-Black Floral",price:3799,origPrice:null,category:"puff",badge:"",sizes:["XS","S","M","L","XL"],colors:["#FFF8DC","#1A1A1A"],images:["https://vayomeie.com/assets/img/products/6a02cf7ce4162-dsc09369.jpg","https://vayomeie.com/assets/img/products/VAY-IND-007/01.jpg","https://vayomeie.com/assets/img/products/VAY-IND-007/02.jpg","https://vayomeie.com/assets/img/products/VAY-IND-007/05.jpg","https://vayomeie.com/assets/img/products/6a02c54d8d32b-dsc09361.jpg","https://vayomeie.com/assets/img/products/6a02cf7d535e2-dsc09387.jpg"],url:"https://vayomeie.com/product/aline-ruched-puff-sleeve-dress-cream-black-floral"},
+  {id:11,name:"Aline Ruched Puff-Sleeve Dress",variant:"Cream-Brown Floral",price:3799,origPrice:null,category:"puff",badge:"New",sizes:["XS","S","M","L","XL"],colors:["#FFF8DC","#8B4513"],images:["https://vayomeie.com/assets/img/products/VAY-IND-008/02.jpg","https://vayomeie.com/assets/img/products/VAY-IND-008/05.jpg","https://vayomeie.com/assets/img/products/6a02c5d06c921-dsc09283.jpg","https://vayomeie.com/assets/img/products/6a02c5d0aaa8b-dsc09291.jpg","https://vayomeie.com/assets/img/products/6a02c673326a5-dsc09300.jpg"],url:"https://vayomeie.com/product/aline-ruched-puff-sleeve-dress-cream-brown-floral"},
+  {id:12,name:"Aline Ruched Puff-Sleeve Dress",variant:"Green-Cream Floral",price:3799,origPrice:null,category:"puff",badge:"",sizes:["XS","S","M","L","XL"],colors:["#228B22","#FFF8DC"],images:["https://vayomeie.com/assets/img/products/VAY-IND-009/01.jpg","https://vayomeie.com/assets/img/products/VAY-IND-009/03.jpg","https://vayomeie.com/assets/img/products/VAY-IND-009/04.jpg","https://vayomeie.com/assets/img/products/VAY-IND-009/06.jpg","https://vayomeie.com/assets/img/products/VAY-IND-009/07.jpg"],url:"https://vayomeie.com/product/aline-ruched-puff-sleeve-dress-green-cream-floral"},
+  {id:13,name:"V-Neck Front-Slit Aline Dress",variant:"Rich Maroon Pomegranate",price:3499,origPrice:null,category:"dress",badge:"Bestseller",sizes:["XS","S","M","L","XL"],colors:["#800020","#8B4513"],images:["https://vayomeie.com/assets/img/products/VAY-IND-010/01.jpg","https://vayomeie.com/assets/img/products/VAY-IND-010/02.jpg","https://vayomeie.com/assets/img/products/VAY-IND-010/04.jpg","https://vayomeie.com/assets/img/products/VAY-IND-010/05.jpg","https://vayomeie.com/assets/img/products/6a02c751c39ab-dsc09057.jpg"],url:"https://vayomeie.com/product/v-neck-front-slit-aline-dress-rich-maroon-pomegranate"}
+];
+
+let cart=[];
+let wishlist=new Set();
+
+// ============ RENDER PRODUCT CARDS ============
+function createProductCard(product,size='normal'){
+  const badgeClass=product.badge==='Sale'?'badge-sale':product.badge==='Bestseller'?'badge-bestseller':'badge-new';
+  const inWishlist=wishlist.has(product.id);
+  const cardWidth=size==='carousel'?'w-[260px] md:w-[300px]':'';
+  return`<div class="product-card ${cardWidth} group cursor-pointer" data-category="${product.category}" data-id="${product.id}">
+  <div class="relative overflow-hidden rounded-2xl md:rounded-3xl aspect-[3/4] bg-warm-100 mb-3">
+    <img src="${product.images[0]}" alt="${product.name} ${product.variant}" class="product-img w-full h-full object-cover" loading="lazy">
+    ${product.images[1]?`<img src="${product.images[1]}" alt="" class="hover-img absolute inset-0 w-full h-full object-cover" loading="lazy">`:''}
+    ${product.badge?`<span class="badge ${badgeClass} absolute top-3 left-3">${product.badge}</span>`:''}
+    <div class="quick-actions absolute bottom-3 left-3 right-3 flex gap-2">
+      <button onclick="event.stopPropagation();openQuickView(${product.id})" class="flex-1 bg-white/95 backdrop-blur-sm text-warm-900 py-2.5 rounded-xl text-xs uppercase tracking-wider font-medium hover:bg-warm-900 hover:text-cream transition-all">Quick View</button>
+      <button onclick="event.stopPropagation();toggleWishlist(${product.id})" class="wishlist-btn w-10 bg-white/95 backdrop-blur-sm rounded-xl flex items-center justify-center hover:bg-warm-900 hover:text-cream transition-all ${inWishlist?'active':''}"><i class="${inWishlist?'fa-solid':'fa-regular'} fa-heart text-sm"></i></button>
+    </div>
+  </div>
+  <div class="px-1">
+    <div class="flex gap-1.5 mb-1.5">${product.colors.map(c=>`<span class="w-3 h-3 rounded-full border border-warm-200" style="background:${c}"></span>`).join('')}</div>
+    <h4 class="font-medium text-sm leading-snug mb-0.5 group-hover:text-accent transition-colors">${product.name}</h4>
+    <p class="text-xs text-warm-500 mb-1.5">${product.variant}</p>
+    <div class="flex items-center gap-2"><span class="text-sm font-medium">₹${product.price.toLocaleString()}</span>${product.origPrice?`<span class="text-xs text-warm-400 line-through">₹${product.origPrice.toLocaleString()}</span>`:''}</div>
+  </div></div>`;
+}
+
+// ============ RENDER CAROUSEL ============
+function renderNewArrivals(){
+  const carousel=document.getElementById('newArrivalsCarousel');
+  const newProducts=products.filter(p=>p.badge==='New'||p.badge==='Bestseller').concat(products).slice(0,8);
+  carousel.innerHTML=newProducts.map(p=>createProductCard(p,'carousel')).join('');
+}
+
+// ============ RENDER FEATURED GRID ============
+function renderFeaturedGrid(filter='all'){
+  const grid=document.getElementById('featuredGrid');
+  const filtered=filter==='all'?products:products.filter(p=>p.category===filter);
+  grid.innerHTML=filtered.map(p=>createProductCard(p)).join('');
+}
+
+function filterProducts(filter){
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    if(btn.dataset.filter===filter){btn.style.background='#1A1A1A';btn.style.color='#FAF8F5';btn.style.borderColor='#1A1A1A';}
+    else{btn.style.background='';btn.style.color='';btn.style.borderColor='';}
+  });
+  renderFeaturedGrid(filter);
+}
+
+// ============ QUICK VIEW ============
+function openQuickView(productId){
+  const product=products.find(p=>p.id===productId);
+  if(!product)return;
+  document.getElementById('qvImage').src=product.images[0];
+  document.getElementById('qvName').textContent=product.name;
+  document.getElementById('qvVariant').textContent=product.variant;
+  document.getElementById('qvCategory').textContent=product.category==='puff'?'Puff Sleeve Dresses':'Dresses';
+  document.getElementById('qvPrice').textContent=`₹${product.price.toLocaleString()}`;
+  document.getElementById('qvOrigPrice').textContent=product.origPrice?`₹${product.origPrice.toLocaleString()}`:'';
+  document.getElementById('qvBadge').textContent=product.badge;
+  document.getElementById('qvBadge').style.display=product.badge?'inline':'none';
+  document.getElementById('qvSizes').innerHTML=product.sizes.map((s,i)=>`<button class="size-btn ${i===1?'selected':''}" onclick="selectSize(this)">${s}</button>`).join('');
+  document.getElementById('qvColors').innerHTML=product.colors.map((c,i)=>`<button class="w-8 h-8 rounded-full border-2 ${i===0?'border-warm-900':'border-warm-200'}" style="background:${c}" onclick="selectColor(this)"></button>`).join('');
+  document.getElementById('qvAddCart').onclick=()=>addToCart(product);
+  document.getElementById('qvWishlist').onclick=()=>toggleWishlist(product.id);
+  document.getElementById('quickViewModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeQuickView(){document.getElementById('quickViewModal').classList.remove('open');document.body.style.overflow='';}
+function selectSize(btn){btn.parentElement.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
+function selectColor(btn){btn.parentElement.querySelectorAll('button').forEach(b=>b.style.borderColor='#E0D5C5');btn.style.borderColor='#1A1A1A';}
+
+// ============ CART ============
+function addToCart(product){
+  const selectedSize=document.querySelector('#qvSizes .size-btn.selected');
+  const size=selectedSize?selectedSize.textContent:product.sizes[1];
+  const existing=cart.find(item=>item.id===product.id&&item.size===size);
+  if(existing){existing.qty++;}else{cart.push({id:product.id,name:product.name,variant:product.variant,price:product.price,size:size,qty:1,image:product.images[0]});}
+  updateCartUI();closeQuickView();showToast(`${product.name} added to bag!`);setTimeout(()=>toggleCart(),300);
+}
+function removeFromCart(i){cart.splice(i,1);updateCartUI();}
+function updateCartQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCartUI();}
+function updateCartUI(){
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.querySelectorAll('.cart-count,.cart-count-m').forEach(el=>el.textContent=count);
+  const emptyEl=document.getElementById('emptyCart'),listEl=document.getElementById('cartItemsList'),footerEl=document.getElementById('cartFooter');
+  if(!cart.length){emptyEl.style.display='flex';listEl.classList.add('hidden');footerEl.style.display='none';}
+  else{emptyEl.style.display='none';listEl.classList.remove('hidden');footerEl.style.display='block';
+    listEl.innerHTML=cart.map((item,i)=>`<div class="flex gap-4 p-3 bg-white rounded-2xl"><div class="w-20 h-24 rounded-xl overflow-hidden flex-shrink-0"><img src="${item.image}" alt="" class="w-full h-full object-cover"></div><div class="flex-1 min-w-0"><h4 class="text-sm font-medium truncate">${item.name}</h4><p class="text-xs text-warm-500">${item.variant}</p><p class="text-xs text-warm-400 mt-0.5">Size: ${item.size}</p><div class="flex items-center justify-between mt-2"><div class="flex items-center gap-2"><button onclick="updateCartQty(${i},-1)" class="w-6 h-6 rounded-md border border-warm-200 flex items-center justify-center text-xs hover:bg-warm-100">−</button><span class="text-sm">${item.qty}</span><button onclick="updateCartQty(${i},1)" class="w-6 h-6 rounded-md border border-warm-200 flex items-center justify-center text-xs hover:bg-warm-100">+</button></div><span class="text-sm font-medium">₹${(item.price*item.qty).toLocaleString()}</span></div></div><button onclick="removeFromCart(${i})" class="self-start p-1 text-warm-400 hover:text-warm-900"><i class="fa-solid fa-xmark text-xs"></i></button></div>`).join('');
+    document.getElementById('cartSubtotal').textContent=`₹${subtotal.toLocaleString()}`;
+    document.getElementById('cartTotal').textContent=`₹${subtotal.toLocaleString()}`;
+  }
+}
+function toggleCart(){document.getElementById('cartDrawer').classList.toggle('open');document.getElementById('cartOverlay').classList.toggle('open');}
+
+// ============ WISHLIST ============
+function toggleWishlist(id){
+  if(wishlist.has(id)){wishlist.delete(id);showToast('Removed from wishlist');}
+  else{wishlist.add(id);showToast('Added to wishlist ♥');}
+  updateWishlistUI();renderNewArrivals();renderFeaturedGrid(document.querySelector('.filter-btn[style*="rgb"]')?.dataset.filter||'all');
+}
+function updateWishlistUI(){document.querySelectorAll('.wishlist-count').forEach(el=>{el.textContent=wishlist.size;el.style.display=wishlist.size>0?'flex':'none';});}
+function toggleWishlistDrawer(){showToast(`${wishlist.size} item(s) in your wishlist`);}
+
+// ============ SEARCH ============
+function toggleSearch(){const o=document.getElementById('searchOverlay'),isOpen=o.style.opacity==='1';o.style.opacity=isOpen?'0':'1';o.style.pointerEvents=isOpen?'none':'auto';if(!isOpen)document.getElementById('searchInput').focus();document.body.style.overflow=isOpen?'':'hidden';}
+
+// ============ MOBILE MENU ============
+function toggleMobileMenu(){document.getElementById('mobileMenu').classList.toggle('open');document.getElementById('mobileOverlay').classList.toggle('open');}
+
+// ============ CAROUSEL SCROLL ============
+function scrollCarousel(id,dir){document.getElementById(id).scrollBy({left:dir*320,behavior:'smooth'});}
+
+// ============ TOAST ============
+function showToast(msg){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.style.opacity='1';t.style.transform='translate(-50%,0)';setTimeout(()=>{t.style.opacity='0';t.style.transform='translate(-50%,16px)';},2500);}
+
+// ============ NEWSLETTER ============
+function subscribeNewsletter(){const e=document.getElementById('newsletterEmail').value;if(e&&e.includes('@')){showToast('Welcome to Vayomeie! Check your inbox for 10% off ♥');document.getElementById('newsletterEmail').value='';}else{showToast('Please enter a valid email address');}}
+
+// ============ ACCORDION ============
+function toggleAccordion(item){const isOpen=item.classList.contains('open');item.parentElement.querySelectorAll('.accordion-item').forEach(i=>i.classList.remove('open'));if(!isOpen)item.classList.add('open');}
+
+// ============ NAVBAR SCROLL ============
+window.addEventListener('scroll',()=>{
+  const navbar=document.getElementById('navbar'),navInner=document.getElementById('navInner');
+  if(window.scrollY>80){navbar.classList.add('scrolled');navInner.style.background='rgba(250,248,245,.92)';navInner.style.backdropFilter='blur(24px)';navInner.style.borderBottom='1px solid rgba(196,180,156,.15)';navInner.style.boxShadow='0 4px 40px rgba(0,0,0,.07)';}
+  else{navbar.classList.remove('scrolled');navInner.style.background='transparent';navInner.style.backdropFilter='none';navInner.style.borderBottom='none';navInner.style.boxShadow='none';}
+});
+
+// ============ REVEAL ANIMATIONS ============
+const revealObserver=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+function observeAll(){document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>revealObserver.observe(el));}
+
+// ============ INIT ============
+document.addEventListener('DOMContentLoaded',()=>{
+  renderNewArrivals();renderFeaturedGrid('all');filterProducts('all');observeAll();
+  setTimeout(observeAll,200);
+});
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape'){closeQuickView();const s=document.getElementById('searchOverlay');if(s.style.opacity==='1')toggleSearch();document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartOverlay').classList.remove('open');document.getElementById('mobileMenu').classList.remove('open');document.getElementById('mobileOverlay').classList.remove('open');document.body.style.overflow='';}});
+</script>
+</body>
+</html>
